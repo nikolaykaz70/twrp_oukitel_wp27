@@ -1,6 +1,28 @@
-system       /system       ext4    ro    wait,slotselect,logical
-vendor       /vendor       ext4    ro    wait,slotselect,logical
-product      /product      ext4    ro    wait,slotselect,logical
-metadata     /metadata     ext4    noatime    wait,check,formattable
-userdata     /data         f2fs    noatime    wait,check,formattable
-/dev/block/by-name/vendor_boot /vendor_boot emmc defaults slotselect
+# Android fstab file.
+# <src>				<mnt_point>		<type>		<mnt_flags and options>		<fs_mgr_flags>
+
+# Logical partitions (внутри super)
+system				/system			auto		ro		wait,slotselect,logical
+vendor				/vendor			auto		ro		wait,slotselect,logical
+product				/product		auto		ro		wait,slotselect,logical
+system_ext			/system_ext		auto		ro		wait,slotselect,logical
+vendor_dlkm			/vendor_dlkm	auto		ro		wait,slotselect,logical
+
+# Metadata
+/dev/block/by-name/metadata		/metadata	ext4		noatime,nosuid,nodev,discard	wait,check,formattable
+
+# Userdata (f2fs + FBE)
+/dev/block/by-name/userdata		/data		f2fs		noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,inlinecrypt	wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
+
+# Нужен update_engine, чтобы определить boot device
+/dev/block/by-name/misc		/misc		emmc		defaults	defaults
+
+# Бэкапы vendor_boot / boot (A/B)
+/dev/block/by-name/vendor_boot_a	/vendor_boot_a	emmc	defaults	slotselect
+/dev/block/by-name/vendor_boot_b	/vendor_boot_b	emmc	defaults	slotselect
+/dev/block/by-name/boot_a		/boot_a		emmc	defaults	slotselect
+/dev/block/by-name/boot_b		/boot_b		emmc	defaults	slotselect
+/dev/block/by-name/init_boot_a		/init_boot_a	emmc	defaults	slotselect
+/dev/block/by-name/init_boot_b		/init_boot_b	emmc	defaults	slotselect
+/dev/block/by-name/dtbo_a		/dtbo_a		emmc	defaults	slotselect
+/dev/block/by-name/dtbo_b		/dtbo_b		emmc	defaults	slotselect

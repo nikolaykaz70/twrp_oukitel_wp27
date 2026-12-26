@@ -23,17 +23,21 @@ jobs:
           sudo apt-get install -y bc build-essential zip curl libssl-dev python3 repo
           sudo ln -sf /usr/bin/python3 /usr/bin/python
 
-      - name: Sync TWRP
+      - name: Sync TWRP (twrp-12.1, поддержка boot header v4)
         run: |
           mkdir ~/twrp && cd ~/twrp
-          repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-11
-          # Увеличиваем количество потоков до 4 для баланса скорости и стабильности
+          repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
           repo sync -c -j4 --no-tags --no-clone-bundle --force-sync
 
       - name: Setup Device
         run: |
           mkdir -p ~/twrp/device/oukitel/WP27
           cp -r $GITHUB_WORKSPACE/* ~/twrp/device/oukitel/WP27/
+
+      - name: Check prebuilt files
+        run: |
+          ls -la ~/twrp/device/oukitel/WP27/
+          test -f ~/twrp/device/oukitel/WP27/prebuilt/dtb.img && echo "DTB OK" || echo "DTB MISSING"
 
       - name: Build
         run: |
@@ -45,15 +49,20 @@ jobs:
           source build/envsetup.sh
           lunch twrp_WP27-eng
           
-          mka vendorbootimage \
-            TW_THEME=portrait_hdpi \
-            TARGET_SCREEN_WIDTH=1080 \
-            TARGET_SCREEN_HEIGHT=2460 \
-            BOARD_KERNEL_IMAGE_NAME=Image.gz \
-            BOARD_PREBUILT_DTBIMAGE_PATH=device/oukitel/WP27/dtb
+          mka vendorbootimage 2>&1 | tee build.log
 
-      - name: Upload
+      - name: Upload recovery
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: TWRP-WP27-Image
           path: ~/twrp/out/target/product/WP27/vendor_boot.img
+          if-no-files-found: warn
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ~/twrp/build.log
+          if-no-files-found: warn
