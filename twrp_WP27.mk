@@ -1,6 +1,8 @@
-# Наследуем базовые настройки
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+# Наследуем базовые настройки (минимальный набор, без full_base_telephony —
+# иначе в recovery/root/vendor попадают лишние файлы health HAL и rsync
+# не может заменить каталог vendor на symlink при упаковке recovery)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
 
 # Наследуем конфигурацию TWRP
 $(call inherit-product, vendor/twrp/config/common.mk)
