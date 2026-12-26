@@ -34,11 +34,6 @@ jobs:
           sudo cp rsync-extract/usr/bin/rsync /usr/local/bin/rsync
           sudo ln -sf /usr/local/bin/rsync /usr/bin/rsync
           rsync --version | head -1
-          ./configure --prefix=/usr/local --disable-xxhash --disable-zstd --disable-lz4 2>/dev/null
-          make -j2
-          sudo make install
-          sudo ln -sf /usr/local/bin/rsync /usr/bin/rsync
-          rsync --version | head -1
 
       - name: Sync TWRP (twrp-12.1, поддержка boot header v4)
         run: |
