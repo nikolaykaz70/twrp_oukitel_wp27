@@ -57,6 +57,12 @@ BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 67108864
 BOARD_USES_METADATA_PARTITION := true
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 
+# vendor — каталог, а не symlink на /system/vendor.
+# Без этого в ramdisk root создаётся symlink vendor -> /system/vendor,
+# и rsync не может заменить им непустой recovery/root/vendor (health vintf)
+# при упаковке recovery ramdisk ("could not make way for new symlink").
+BOARD_USES_VENDORIMAGE := true
+
 # --- Платформа ---
 TARGET_BOARD_PLATFORM := mt6789
 
