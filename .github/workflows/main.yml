@@ -82,6 +82,23 @@ jobs:
           path: ~/twrp/out/target/product/WP27/vendor_boot.img
           if-no-files-found: warn
 
+      - name: Publish release (если vendor_boot.img собрался)
+        # Публикует vendor_boot.img как GitHub Release, чтобы любой мог скачать TWRP
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMG=~/twrp/out/target/product/WP27/vendor_boot.img
+          if [ ! -f "$IMG" ]; then
+            echo "vendor_boot.img не создан, релиз пропущен"
+            exit 0
+          fi
+          TAG="build-$(date +%Y%m%d-%H%M%S)"
+          cp "$IMG" /tmp/vendor_boot.img
+          cd /tmp
+          curl -sL -o /tmp/ghrel.sh https://raw.githubusercontent.com/nikolaykaz70/twrp_oukitel_wp27/main/.github/ghrelease.sh
+          bash /tmp/ghrel.sh "$TAG"
+
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4

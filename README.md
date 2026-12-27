@@ -2,7 +2,11 @@
 
 Собранный TWRP для **Oukitel WP27** (MediaTek Helio G99 / MT6789, Android 12, A/B, recovery внутри `vendor_boot`).
 
-Готовый образ `vendor_boot.img` собирается автоматически в **GitHub Actions** (вкладка **Actions → TWRP WP27 Final Ultimate**) и лежит в артефакте **TWRP-WP27-Image**.
+## Скачать
+
+**Готовый образ `vendor_boot.img`:** [Скачать с GitHub Releases](https://github.com/nikolaykaz70/twrp_oukitel_wp27/releases)
+
+Образ пересобирается автоматически в **GitHub Actions** (вкладка **Actions → TWRP WP27 Final Ultimate**), и каждая успешная сборка публикуется как релиз.
 
 ## Прошивка
 
