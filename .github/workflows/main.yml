@@ -46,6 +46,16 @@ jobs:
           mkdir -p ~/twrp/device/oukitel/WP27
           cp -r $GITHUB_WORKSPACE/* ~/twrp/device/oukitel/WP27/
 
+      - name: Patch build (exclude vendor dir from recovery rsync)
+        # В AOSP recovery build, rsync копирует root/vendor (symlink на /system/vendor)
+        # поверх recovery/root/vendor, где уже лежит health vintf -> rsync падает
+        # ("could not make way for new symlink: root/vendor"). Добавляем --exclude=vendor,
+        # чтобы не трогать vendor при копировании root -> recovery.
+        run: |
+          cd ~/twrp/build/make/core
+          sed -i 's|rsync -a --exclude=sdcard|rsync -a --exclude=sdcard --exclude=vendor|' Makefile
+          grep -n "exclude=sdcard" Makefile | head -3
+
       - name: Check prebuilt files
         run: |
           ls -la ~/twrp/device/oukitel/WP27/
@@ -61,6 +71,7 @@ jobs:
           source build/envsetup.sh
           lunch twrp_WP27-eng
           
+          set -o pipefail
           mka vendorbootimage 2>&1 | tee build.log
 
       - name: Upload recovery

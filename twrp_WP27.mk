@@ -1,8 +1,11 @@
 # Наследуем базовые настройки (минимальный набор, без full_base_telephony —
-# иначе в recovery/root/vendor попадают лишние файлы health HAL и rsync
-# не может заменить каталог vendor на symlink при упаковке recovery)
+# иначе в recovery/root/vendor попадают лишние файлы health HAL)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
+
+# Virtual A/B: нужен для сборки vendor_ramdisk, который идёт в vendor_boot
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 
 # Наследуем конфигурацию TWRP
 $(call inherit-product, vendor/twrp/config/common.mk)
