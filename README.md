@@ -1,6 +1,6 @@
 # TWRP для Oukitel WP27
 
-Собранный TWRP для **Oukitel WP27** (MediaTek Helio G99 / MT6789, Android 12, A/B, recovery внутри `vendor_boot`).
+Собранный TWRP для **Oukitel WP27** (MediaTek Helio G99 / MT6789, Android 13, A/B, recovery внутри `vendor_boot`).
 
 ## Скачать
 
